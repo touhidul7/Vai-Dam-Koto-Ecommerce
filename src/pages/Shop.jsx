@@ -25,8 +25,8 @@ const Shop = () => {
 
   return (
     <div>
-      <div class="text-center p-10 bg-green-700">
-        <h1 class="font-bold text-4xl mb-4 text-white">SHOP</h1>
+      <div className="text-center p-10 bg-green-700">
+        <h1 className="font-bold text-4xl mb-4 text-white">SHOP</h1>
       </div>
       <div className="mt-16 lg:px-8">
         <ProductSection loading={loading} data={data[0]} />

@@ -151,7 +151,7 @@ const Cart = () => {
                           className="cursor-pointer mt-2 inline-flex items-center text-sm font-medium text-red-600 hover:underline"
                         >
                           <svg
-                            class="me-1.5 h-5 w-5"
+                            className="me-1.5 h-5 w-5"
                             aria-hidden="true"
                             xmlns="http://www.w3.org/2000/svg"
                             width="24"
