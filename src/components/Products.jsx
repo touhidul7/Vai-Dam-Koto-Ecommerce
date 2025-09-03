@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
-import ProductSection from "./ProductSection";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import ProductSection from './ProductSection';
 
 const Products = () => {
   const [data, setData] = useState([]);
@@ -14,7 +14,7 @@ const Products = () => {
       const result = await response.json();
       setData(result);
     } catch (error) {
-      console.error("Error fetching data:", error);
+      console.error('Error fetching data:', error);
     } finally {
       setLoading(false);
     }
@@ -24,17 +24,15 @@ const Products = () => {
     loadData();
   }, []);
 
-  console.log(data);
-
   return (
-    <div style={{ marginTop: "50px" }}>
+    <div style={{ marginTop: '50px' }}>
       <div className="container mx-auto lg:px-8 px-2">
         <div className="mb-4 flex lg:px-10 items-center justify-between gap-4 md:mb-8">
           <h2 className="text-xl font-semibold text-gray-900 sm:text-2xl">
-          All Products
+            All Products
           </h2>
-         <Link
-            to={"/shop"}
+          <Link
+            to={'/shop'}
             className="flex items-center text-base font-medium text-gray-900 hover:underline"
           >
             See more products
@@ -55,9 +53,9 @@ const Products = () => {
                 d="M19 12H5m14 0-4 4m4-4-4-4"
               />
             </svg>
-          </Link> 
+          </Link>
         </div>
-        <ProductSection loading={loading} data={data[0]}/>
+        <ProductSection loading={loading} data={data[0]} />
       </div>
     </div>
   );

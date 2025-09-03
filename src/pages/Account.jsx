@@ -1,10 +1,9 @@
 /* eslint-disable no-unused-vars */
-import React, { useContext, useEffect, useState } from "react";
-import { doSignOut } from "../firebase/auth";
-import { CartContext } from "../context/CartContext";
-import toast from "react-hot-toast";
-import { Link, useNavigate } from "react-router-dom";
-import { get } from "jquery";
+import { useContext, useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
+import { Link, useNavigate } from 'react-router-dom';
+import { CartContext } from '../context/CartContext';
+import { doSignOut } from '../firebase/auth';
 
 const Account = () => {
   const [orderData, setOrderData] = useState([]);
@@ -15,13 +14,13 @@ const Account = () => {
   const { setUser } = useContext(CartContext);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
+    const storedUser = localStorage.getItem('user');
     if (storedUser) {
       try {
         const parsedUser = JSON.parse(storedUser);
         setGetUser(parsedUser.user);
       } catch (error) {
-        console.error("Error parsing user data:", error);
+        console.error('Error parsing user data:', error);
       }
     }
   }, []);
@@ -29,12 +28,12 @@ const Account = () => {
   const logout = async () => {
     try {
       await doSignOut();
-      localStorage.removeItem("user");
+      localStorage.removeItem('user');
       setUser(null);
-      toast.success("Logged out successfully");
-      navigate("/");
+      toast.success('Logged out successfully');
+      navigate('/');
     } catch (error) {
-      console.error("Logout error:", error.message);
+      console.error('Logout error:', error.message);
     }
   };
 
@@ -42,11 +41,11 @@ const Account = () => {
     if (!getUser?.uid) return; // Prevent fetching with invalid user
     try {
       const response = await fetch(`${BASE_URL}/order/${getUser.uid}`);
-      if (!response.ok) throw new Error("Failed to fetch");
+      if (!response.ok) throw new Error('Failed to fetch');
       const result = await response.json();
       setOrderData(result.data);
     } catch (error) {
-      console.error("Error fetching data:", error);
+      console.error('Error fetching data:', error);
     } finally {
       setLoading(false);
     }
@@ -56,28 +55,26 @@ const Account = () => {
     if (getUser?.uid) {
       loadData();
     } else {
-      const guestOrders = JSON.parse(localStorage.getItem("guestOrders")) || [];
+      const guestOrders = JSON.parse(localStorage.getItem('guestOrders')) || [];
       setOrderData(guestOrders);
     }
   }, [getUser, BASE_URL]);
 
   /* format date */
   const formatDate = (isoDate) => {
-    return new Intl.DateTimeFormat("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
+    return new Intl.DateTimeFormat('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
     }).format(new Date(isoDate));
   };
-
-  console.log(orderData);
 
   return (
     <div>
       <section className="bg-white py-8 antialiased md:py-8">
         <div className="mx-auto max-w-screen-lg px-4 2xl:px-0">
           <h2 className="mb-4 text-xl font-semibold text-gray-900  sm:text-2xl md:mb-6">
-          {getUser? " User Dashboard":"Orders History"} 
+            {getUser ? ' User Dashboard' : 'Orders History'}
           </h2>
           {getUser ? (
             <div className="py-4 md:py-8">
@@ -91,7 +88,7 @@ const Account = () => {
                     />
                     <div>
                       <h2 className="flex items-start text-xl font-bold leading-none text-gray-900  sm:text-2xl pt-5 flex-col">
-                        User Id:{" "}
+                        User Id:{' '}
                         <span className="text-sm"> {getUser?.uid} </span>
                       </h2>
                     </div>
@@ -137,7 +134,7 @@ const Account = () => {
 
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 ">
             <h3 className="mb-4 text-xl font-semibold text-gray-900 ">
-              {orderData?.length === 0 ? "No orders yet" : " Latest orders"}
+              {orderData?.length === 0 ? 'No orders yet' : ' Latest orders'}
             </h3>
             {orderData?.map((order, i) => (
               <div
@@ -155,9 +152,8 @@ const Account = () => {
                       </a>
                     </dd>
                   </dl>
-                ):
-                
-                <dl className="w-1/2 sm:w-48">
+                ) : (
+                  <dl className="w-1/2 sm:w-48">
                     <dt className="text-base font-medium text-gray-500 ">
                       Order ID:
                     </dt>
@@ -167,57 +163,57 @@ const Account = () => {
                       </a>
                     </dd>
                   </dl>
-                }
+                )}
 
                 <dl className="w-1/2 sm:w-1/4 md:flex-1 lg:w-auto">
                   <dt className="text-base font-medium text-gray-500 ">
                     Date:
                   </dt>
                   <dd className="mt-1.5 text-base font-semibold text-gray-900 ">
-                    {order?.created_at ? formatDate(order?.created_at) : ""}
+                    {order?.created_at ? formatDate(order?.created_at) : ''}
                   </dd>
                 </dl>
 
                 <dl className="w-1/2 sm:w-1/5 md:flex-1 lg:w-auto">
                   <dt className="text-base font-medium text-gray-500 ">
-                    Price:{" "}
+                    Price:{' '}
                   </dt>
                   <dd className="mt-1.5 text-base font-semibold text-gray-900 ">
                     ৳ {order.total_price}
                   </dd>
                 </dl>
 
-                {getUser &&  <dl className="w-1/2 sm:w-1/4 sm:flex-1 lg:w-auto">
-                  <dt className="text-base font-medium text-gray-500 ">
-                    Status:
-                  </dt>
-                  <dd className="me-2 mt-1.5 inline-flex shrink-0 items-center rounded bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800 ">
-                    <svg
-                      className="me-1 h-3 w-3"
-                      aria-hidden="true"
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"
-                      ></path>
-                    </svg>
-                    {order.status === 0
-                      ? "Pending"
-                      : order.status === 1
-                      ? "Completed"
-                      : "Cancelled"}
-                  </dd>
-                </dl>}
-
-               
+                {getUser && (
+                  <dl className="w-1/2 sm:w-1/4 sm:flex-1 lg:w-auto">
+                    <dt className="text-base font-medium text-gray-500 ">
+                      Status:
+                    </dt>
+                    <dd className="me-2 mt-1.5 inline-flex shrink-0 items-center rounded bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800 ">
+                      <svg
+                        className="me-1 h-3 w-3"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"
+                        ></path>
+                      </svg>
+                      {order.status === 0
+                        ? 'Pending'
+                        : order.status === 1
+                        ? 'Completed'
+                        : 'Cancelled'}
+                    </dd>
+                  </dl>
+                )}
 
                 <div className="w-full sm:flex sm:w-32 sm:items-center sm:justify-end sm:gap-4">
                   <Link
